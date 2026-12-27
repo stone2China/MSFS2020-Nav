@@ -1,5 +1,13 @@
 # MSFS2020-Nav
 
+[简体中文](#中文说明) · [English](#english)
+
+[下载 Windows x64 / Download Windows x64](https://github.com/stone2China/MSFS2020-Nav/releases/latest/download/MSFS2020-Nav-v1.0.0-windows-x64.zip)
+
+## 中文说明
+
+点击右上角 **English / 中文** 即可切换界面语言。语言偏好保存在 `%LOCALAPPDATA%\MSFS2020Nav\language.txt`。系统文件选择器和部分系统错误使用 Windows 语言。
+
 Windows 桌面工具，用于更新 Microsoft Flight Simulator 2020 部分第三方机模的本地导航数据库。中文界面，支持批量选择 ZIP、预览 AIRAC 周期、备份和恢复。
 
 **工具不提供导航数据。** 请自行准备有权使用的兼容数据包。仅供模拟飞行使用。
@@ -59,3 +67,40 @@ python -m pip install -r requirements-build.txt
 版本说明见 [CHANGELOG.md](CHANGELOG.md)。提交问题时请注明机模版本、游戏发行渠道、包内文件名及错误提示。请隐藏个人路径，不要附带导航数据库、备份或授权信息。
 
 本项目为独立工具，与机模厂商及导航数据供应商无隶属关系。第三方组件声明见 `notices/`。
+
+## English
+
+MSFS2020-Nav is a portable Windows utility for updating local navigation databases for selected Microsoft Flight Simulator 2020 aircraft. It includes no AIRAC data. Use trusted packages you have permission to use. For flight simulation only.
+
+### Getting started
+
+1. Download **MSFS2020-Nav-v1.0.0-windows-x64.zip** from Releases and extract it. The unsigned executable runs without Python.
+2. Close MSFS and Fenix. Start **MSFS2020-Nav.exe**. Click **English** in the upper right to switch languages. The app saves your preference in `%LOCALAPPDATA%\MSFS2020Nav\language.txt`. Windows controls and system errors may use the OS language.
+3. Review the detected aircraft and choose **Import ZIP / database**. Ctrl-select packages for different aircraft. Subfolders are supported. Unpack nested ZIP archives first.
+4. Verify every aircraft and cycle. Confirmation replaces **all** matched databases, including same-cycle updates and downgrades. Cancel if the list is incorrect.
+5. Wait for verification to finish before starting the simulator. Check the active AIRAC in the FMC or MCDU.
+
+### Compatibility
+
+| Aircraft | Expected database | Scope |
+| --- | --- | --- |
+| PMDG 777-200ER, 200LR, F, 300ER | `e_dfd_PMDG.s3db` | All matching initialized 777s |
+| iniBuilds A350 | `db.s3db` | A350 NavigationData |
+| Legacy Fenix A319 / A320 / A321 | `imported.db3` | Shared legacy database |
+| FlyByWire A32NX, Kuro A3neo | — | Detection only |
+
+The scanner reads UserCfg.opt, preferring Store over Steam. It recognizes specific package names and requires existing databases. Load the aircraft at least once. Detection does not prove the simulator is using that database. Newer Fenix versions using NavdataDFD require the aircraft's own importer. Never rename an A350 database for Fenix. Global simulator data and MSFS 2024 are unsupported.
+
+### Recovery and verification
+
+Choose **Restore backup** and select a timestamped directory under `%LOCALAPPDATA%\MSFS2020Nav\Backups`. Restoring also creates a backup. Backups contain local paths and licensed data. Keep them private and manage disk space manually.
+
+Prefer complete ZIPs. PMDG and A350 cycle metadata must be next to the database. Importing a standalone database removes stale metadata after backup. The app checks database structure, cycle, SQLite integrity and SHA-256 during copying. These checks cannot establish authenticity or aircraft compatibility.
+
+Allow room for extraction and backups. Run one instance at a time. The app attempts rollback on write errors. After power loss, forced termination or failed rollback, keep your backups. A damaged installation may require manual recovery.
+
+### Development
+
+Use Windows x64 with Python 3.14 and Tkinter. Run `python nav.py` from the project root. For an executable, create a virtual environment, install `requirements-build.txt` and run `./build.ps1` in PowerShell. The script runs synthetic tests before packaging `dist/MSFS2020-Nav.exe`. The Windows workflow builds an artifact without publishing a release.
+
+Include aircraft version, simulator distribution, package filenames and redacted errors in bug reports. Never upload databases, backups or credentials. This independent project is unaffiliated with aircraft or data vendors. See `notices/` for third-party notices.
